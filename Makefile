@@ -1,10 +1,10 @@
 ROOT=.
 
 # the latest stable version is:
-STABLE= 8.23.0
-RELDATE = "2026-10-14"
+STABLE= 8.24.0
+RELDATE = "2026-12-09"
 # The planned *next* release is:
-NEXTDATE = "2026-12-09"
+NEXTDATE = "2027-02-03"
 
 # generated file with binary package stats
 STAT = packstat.t
