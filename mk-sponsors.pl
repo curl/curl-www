@@ -11,31 +11,22 @@ my %silver = (
     "https://www.airbnb.com/" => 'airbnb.svg',
     "https://www.premium-minds.com" => 'premium-minds.svg',
     "https://www.partitionwizard.com" => 'partitionwizard-2.svg',
-    "https://www.crosswordsolver.com" => 'CrosswordSolver.svg',
-    "https://icons8.com/" => 'icons8.svg',
     "https://serpapi.com" => 'serpapi.svg',
     "https://proxy-hub.com/" => 'proxyhub.svg',
     'https://onelessthing.co.uk/' => 'onelessthing.svg',
     'guest-b727d782' => 'zynk.svg',
     'https://www.iplocate.io' => 'iplocate.svg',
-    'https://www.bairesdev.com/sponsoring-open-source-projects/' =>
-    'bairesdev-logo.svg',
-    'https://www.scrapingbee.com/' => 'scrapingbee.svg',
 
     # missing logo
-    'king-johnnie1' => '[none]', # no logo provided
-    'https://stefan-hagen.website' => '[none]', # no logo provided
     'conet-gmbh' => '[none]', # no logo provided
+    'thebestsolution' => '[none]', # no logo provided
 
     # Sponsors that don't get images
     'casinous1' => '[none]', # gambling
     'https://www.jackpotjill.ai/en/' => '[none]', # gambling
     'https://www.stellarspins.fun/en/' => '[none]', # gambling
     'https://www.wolfwinner.fun/en' => '[none]', # gambling
-    'https://au.crazyvegas.com/' => '[none]', # gambling
-    'thebestsolution' => '[none]',  # link denied 16 May 2024 due to social media manipulation
-    'https://stellarlikes.com' => '[none]', # social media manipulation
-    'https://www.instant-famous.com/' => '[none]', # social media manipulation
+    'https://www.crazyvegas.com/au/online-casinos/' => '[none]', # gambling
     );
 
 # URLs that are changed from the one in the profile
@@ -60,7 +51,7 @@ for my $u (reverse @urls) {
         my $img = $silver{$url};
 
         if(!$img) {
-            print STDERR "\n*** Missing image: for $url ($img)\n";
+            print STDERR "\n*** Missing image: for $url\n";
         }
         $found{$url}=1;
         if($img ne '[none]') {
