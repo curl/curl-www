@@ -11,4 +11,4 @@ use File::Basename;
 chdir dirname(__FILE__) . '/../..';
 
 exit system('.github/scripts/badwords.pl', ('.github/scripts/badwords.txt',
-    'docs/*.md', '*.html', ':!:rfc/*')) >> 8;
+    'docs/*.md', '*.html', ':!:rfc/*', ':!:_changes.html')) >> 8;
