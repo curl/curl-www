@@ -16,6 +16,7 @@
 #
 # List of CWEs => https://cwe.mitre.org/data/definitions/658.html
 @vuln = (
+    "CVE-2026-152177.html|8.21.0|8.24.0|netrc trailing account leak|CVE-2026-152177|20270203|20261128|CWE-200: Exposure of Sensitive Information to an Unauthorized Actor|0|netrc|-|both|low|https://github.com/curl/curl/issues/24464",
     "CVE-2026-125700.html|8.3.0|8.23.0|borrowed header list duphandle UAF|CVE-2026-125700|20261209|20261125|CWE-416: Use After Free|0|MIME|USE_AFTER_FREE|lib|low|https://github.com/curl/curl/issues/24144",
     "CVE-2026-125701.html|8.21.0|8.23.0|HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin|CVE-2026-125701|20261209|20261107|CWE-200: Exposure of Sensitive Information to an Unauthorized Actor|0|h2-proxy|-|both|low|https://github.com/curl/curl/issues/23802",
     "CVE-2026-124335.html|8.13.0|8.23.0|schannel refcount UAF|CVE-2026-124335|20261209|20261106|CWE-416: Use After Free|0|TLS|USE_AFTER_FREE|lib|low|https://github.com/curl/curl/issues/23785",
