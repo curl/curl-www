@@ -215,6 +215,7 @@ for(@vuln) {
         "  \"database_specific\": {\n".
         "    \"package\": \"curl\",\n".
         "    \"affects\": \"$part\",\n".
+        "    \"license\": \"CC BY 4.0\",\n".
         "    \"URL\": \"https://curl.se/docs/$cve.json\",\n".
         "    \"www\": \"https://curl.se/docs/$cve.html\",\n".
         $jissue.
