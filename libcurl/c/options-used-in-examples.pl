@@ -44,6 +44,7 @@ for(@samps) {
 }
 scancurlh();
 
+my $lacks = 0;
 print "<table><tr><th>Option</th><th>Examples</th></tr>\n";
 for(sort keys %usedinheader) {
     my $ex;
@@ -71,4 +72,5 @@ for(sort keys %usedinheader) {
     $total++;
 }
 print "</table>";
-print "<p> Out of the $total options, $lacks are not used by any example\n";
+printf "<p> Out of the $total options, %u are used by at least one example\n",
+    $total - $lacks;
