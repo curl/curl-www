@@ -624,7 +624,7 @@ vuln.json: vuln.pm vuln2json.pl $(CVELIST) releases.csv
 	./vuln2json.pl > $@
 
 http3.gen: $(SRCROOT)/docs/HTTP3.md
-	$(MARKDOWN) < $< > $@
+	$(MARKDOWN) < $< | sed 's/\*/\&ast;/g' > $@
 
 http3.html: _http3.html http3.gen $(MAINPARTS)
 	$(ACTION)
