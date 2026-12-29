@@ -327,6 +327,7 @@ PAGES = \
  reldocs.html \
  releases.csv \
  releases.html \
+ releases.json \
  secdocs.html \
  security-c.html \
  security-h.html \
@@ -655,6 +656,9 @@ rel.gen: $(ROOT)/_changes.html ./relinfo.pl vuln.pm vuln0.gen
 
 releases.csv: $(ROOT)/_changes.html ./relinfo.pl vuln.pm allvulns.gen
 	./relinfo.pl --raw < $< > $@
+
+releases.json: $(ROOT)/_changes.html ./relinfo.pl vuln.pm allvulns.gen
+	./relinfo.pl --json < $< > $@
 
 thename.html: _thename.html $(MAINPARTS)
 	$(ACTION)
