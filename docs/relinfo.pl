@@ -1,9 +1,15 @@
 #!/usr/bin/env perl
 
 my $raw; # raw output. no html
+my $json; # json output
 
-if($ARGV[0] eq "--raw") {
-    $raw=1;
+if(defined($ARGV[0])) {
+    if($ARGV[0] eq "--raw") {
+        $raw=1;
+    }
+    elsif($ARGV[0] eq "--json") {
+        $json=1;
+    }
 }
 
 sub vernum {
@@ -12,9 +18,13 @@ sub vernum {
     return ($v[0] << 16) | ($v[1] << 8) | $v[2];
 }
 
-print "<table>" if(!$raw);
+print "<table>" if(!$raw && !$json);
 sub head {
     if($raw) {
+        return;
+    }
+    if($json) {
+        print "[\n";
         return;
     }
     print "<tr class=\"tabletop\"><th rowspan=\"2\">#</th><th rowspan=\"2\">Version</th>";
@@ -95,7 +105,7 @@ for my $str (@releases) {
         # store the first date
         $prevsecs = $datesecs;
         $prevdays = 0;
-        $age=$raw?"0":"&ndash;";
+        $age=($raw || $json)?"0":"&ndash;";
     }
     $since{$str}=$age;
     $delta{$str}=$deltadays;
@@ -137,13 +147,15 @@ for my $str (@releases) {
         }
         $i++;
     }
+    my $curindex = $index;
+    my $relnum = $numreleases - $index;
     if($raw) {
         printf "%d;$str;", $index;
     }
-    else {
+    elsif(!$json) {
         printf("<tr class=\"%s\"><td>%d</td><td><a href=\"/ch/$str.html\">$str</a></td>",
                $l&1?"even":"odd",
-               $numreleases - $index);
+               $relnum);
     }
     $index++;
 
@@ -152,7 +164,7 @@ for my $str (@releases) {
     }
 
     if($date =~ /([A-Za-z]+) (\d+) (\d\d\d\d)/) {
-        if(!$raw) {
+        if(!$raw && !$json) {
             # a long month name, use the shorter version
             $date = substr($1, 0, 3)."&nbsp;$2&nbsp;$3";
         }
@@ -172,6 +184,35 @@ for my $str (@releases) {
                $bugfixes{$str}, $totalbugs,
                $changes{$str}, $totalchanges);
     }
+    elsif($json) {
+        print ",\n" if($l);
+        printf("  {\n".
+               "    \"index\": %d,\n".
+               "    \"number\": %d,\n".
+               "    \"version\": \"%s\",\n".
+               "    \"date\": \"%s\",\n".
+               "    \"vulns\": %d,\n".
+               "    \"since\": \"%s\",\n".
+               "    \"delta_days\": %d,\n".
+               "    \"total_days\": %d,\n".
+               "    \"delta_bugfixes\": %d,\n".
+               "    \"total_bugfixes\": %d,\n".
+               "    \"delta_changes\": %d,\n".
+               "    \"total_changes\": %d\n".
+               "  }",
+               $curindex,
+               $relnum,
+               $str,
+               $dateymd,
+               $vulns{$str},
+               $age,
+               $deltadays,
+               $totaldays,
+               $bugfixes{$str},
+               $totalbugs,
+               $changes{$str},
+               $totalchanges);
+    }
     else {
         if(! -f "vuln-$str.html") {
             $v = "0";
@@ -187,4 +228,10 @@ for my $str (@releases) {
     ++$l;
 }
 
-print "</table>\n" if(!$raw);
+if($json) {
+    print "\n" if($l);
+    print "]\n";
+}
+elsif(!$raw) {
+    print "</table>\n";
+}
