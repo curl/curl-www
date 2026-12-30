@@ -27,6 +27,7 @@ touch ca/pemlist.gen
 cd libcurl/c || exit 1
 ./mkopts.pl
 ./mkexam.pl
+./mk-symbol-examples.pl
 
 cd ../../dev || exit 1
 touch summary.t
