@@ -166,10 +166,8 @@ for my $b (sort @basefiles) {
     my $t = $type{$b} eq "cpp"?" (C&plus;&plus;)":"";
 
     printf EX "<a href=\"%s.html\">%s</a>$t<br>\n", $b, $b,
-    printf DESC ("<tr class=\"%s\"><td><a href=\"%s.html\">%s</a> $t</td><td>%s</td>",
-                 $i&1?"odd":"even",
+    printf DESC ("<tr><td>&#8227;&nbsp;<a href=\"%s.html\">%s</a> $t</td><td>%s</td>",
                  $b, $b, $d);
-    $i++;
 }
 print EX "\n";
 print DESC "</table>\n";
