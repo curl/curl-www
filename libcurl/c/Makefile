@@ -156,7 +156,6 @@ PAGES = \
  easy_getinfo_options.html \
  multi_setopt_options.html \
  allexamples.zip \
- options-in-examples.html \
  symbols-in-versions.html \
  symbols-by-name.html \
  threadsafe.html \
