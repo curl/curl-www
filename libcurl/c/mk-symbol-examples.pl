@@ -116,7 +116,7 @@ sub write_symbol_examples {
     if(@examples) {
         my $noun = @examples == 1 ? "example" : "examples";
         my $sym_esc = html_escape($symbol);
-        print $out "<hr><a name=\"EXAMPLES\"></a><h2 class=\"nroffsh\">Stand-alone  examples using $sym_esc</h2>\n";
+        print $out "<hr><a name=\"EXAMPLES\"></a><h2 class=\"nroffsh\">Stand-alone examples using $sym_esc</h2>\n";
         print $out "<table>\n";
 
         my $i = 0;
